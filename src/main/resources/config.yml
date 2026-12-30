@@ -1,0 +1,86 @@
+# ============================================================
+# LavaSMP Paper 1.21.11 Configuration (v1.0.0)
+# 0% Tax Everywhere | GeyserMC + Floodgate Friendly
+# ============================================================
+
+# Live Discord Webhook Bridge
+# Leave blank ("") for graceful no-op (never commit live URLs!).
+discord:
+  chat-webhook-url: ""
+  staff-webhook-url: ""
+  server-name: "LavaSMP"
+
+# Economy (0% tax everywhere; NO Dragon Egg, NO illegal blocks, NO /fly)
+economy:
+  starting-balance: 5000.0
+  starting-shards: 25
+  newcomer-bonus-money: 2500.0
+  newcomer-bonus-shards: 15
+  newcomer-bonus-delay-seconds: 15
+  referral-playtime-minutes: 30
+  referral-reward-money: 25000.0
+  referral-reward-shards: 50
+  max-homes: 5
+  auction-max-listings-per-player: 10
+  auction-duration-hours: 48
+
+# Combat & PvP
+combat:
+  tag-seconds: 15
+  kill-reward-money: 1500.0
+  kill-reward-shards: 10
+  killstreak-rewards:
+    3:
+      money: 5000.0
+      shards: 15
+    5:
+      money: 12000.0
+      shards: 30
+    10:
+      money: 30000.0
+      shards: 75
+    15:
+      money: 55000.0
+      shards: 125
+    20:
+      money: 100000.0
+      shards: 250
+
+# Weekly Shared Mining Goal
+weekly-goal:
+  target-blocks: 50000
+  boost-hours: 48
+  shard-drop-chance: 0.015
+
+# Random Teleport (/rtp)
+rtp:
+  cooldown-seconds: 60
+  max-attempts: 15
+  overworld:
+    world: "world"
+    min-radius: 300
+    max-radius: 5000
+  nether:
+    world: "world_nether"
+    min-radius: 150
+    max-radius: 2500
+  end:
+    world: "world_the_end"
+    min-radius: 250
+    max-radius: 2500
+
+# Rank Display Prefixes
+ranks:
+  OWNER: "&4&l[OWNER]&r "
+  CO_OWNER: "&c&l[CO-OWNER]&r "
+  HR: "&d&l[HR]&r "
+  ADMIN: "&c[ADMIN]&r "
+  STAFF: "&6[STAFF]&r "
+  MOD: "&9[MOD]&r "
+  TRIAL_MOD: "&b[TRIAL MOD]&r "
+  LAVATESTER: "&e[LAVATESTER]&r "
+  MEMBER: "&7"
+
+# Data Auto-Save Interval (seconds)
+storage:
+  auto-save-seconds: 120

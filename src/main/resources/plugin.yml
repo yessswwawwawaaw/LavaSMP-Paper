@@ -1,0 +1,238 @@
+name: LavaSMP
+version: '${project.version}'
+main: com.lavasmp.LavaSMPPlugin
+api-version: '1.21.11'
+description: Custom LavaSMP plugin for Paper 1.21.11 with GeyserMC/Floodgate crossplay and live Discord webhooks.
+author: LavaSMP
+softdepend:
+  - Vault
+  - Geyser-Spigot
+  - floodgate
+
+permissions:
+  lavasmp.*:
+    description: Full access to all LavaSMP permissions
+    default: op
+    children:
+      lavasmp.owner: true
+      lavasmp.coowner: true
+      lavasmp.hr: true
+      lavasmp.admin: true
+      lavasmp.staff: true
+      lavasmp.mod: true
+      lavasmp.trialmod: true
+      lavasmp.lavatester: true
+  lavasmp.owner:
+    description: Owner rank and protected from /clear and moderation
+    default: op
+    children:
+      lavasmp.admin: true
+  lavasmp.coowner:
+    description: Co-Owner rank
+    default: false
+    children:
+      lavasmp.admin: true
+  lavasmp.hr:
+    description: HR rank
+    default: false
+    children:
+      lavasmp.staff: true
+  lavasmp.admin:
+    description: Admin rank (economy set/remove, bans, rank management)
+    default: op
+    children:
+      lavasmp.staff: true
+  lavasmp.staff:
+    description: Staff rank (reports, vanish, invsee, broadcast, clearchat, clear)
+    default: op
+    children:
+      lavasmp.mod: true
+  lavasmp.mod:
+    description: Moderator rank (kick, ban, unban, freeze, mute, warn)
+    default: op
+    children:
+      lavasmp.trialmod: true
+  lavasmp.trialmod:
+    description: Trial Moderator rank (mute, warn, warnings, freeze, kick, reports view)
+    default: false
+  lavasmp.lavatester:
+    description: LavaTester rank prefix
+    default: false
+
+commands:
+  bal:
+    description: Check your balance or another player's balance
+    aliases: [balance, money]
+    usage: /bal [player]
+  pay:
+    description: Send money to another player (0% tax)
+    usage: /pay <player> <amount>
+  baltop:
+    description: View the richest players on LavaSMP
+    aliases: [moneytop, richest]
+    usage: /baltop
+  setmoney:
+    description: Set a player's balance
+    permission: lavasmp.admin
+    usage: /setmoney <player> <amount>
+  removemoney:
+    description: Remove money from a player's balance
+    permission: lavasmp.admin
+    usage: /removemoney <player> <amount>
+  checkmoney:
+    description: Inspect a player's balance and shards
+    permission: lavasmp.staff
+    usage: /checkmoney <player>
+  shop:
+    description: Open the LavaSMP shop GUI (0% tax, combat-locked)
+    usage: /shop [category]
+  sell:
+    description: Sell your held item or inventory
+    usage: /sell [hand|all]
+  sellhand:
+    description: Sell the item stack currently in your main hand
+    usage: /sellhand
+  sellall:
+    description: Sell all sellable items in your inventory
+    usage: /sellall
+  sellwand:
+    description: Give yourself or a player a Sell Wand
+    permission: lavasmp.admin
+    usage: /sellwand [player]
+  shards:
+    description: Check your Shards balance
+    usage: /shards [player]
+  shardshop:
+    description: Open the LavaSMP Shard Shop GUI
+    usage: /shardshop
+  ah:
+    description: Open the 0% tax Auction House GUI
+    aliases: [auction, auctionhouse]
+    usage: /ah [sell <price>]
+  bounty:
+    description: View or place a bounty on a player
+    usage: /bounty [player] [amount]
+  removebounty:
+    description: Remove your bounty from a player with 100% refund
+    usage: /removebounty <player>
+  cf:
+    description: Play 0% tax coinflip against another player
+    aliases: [coinflip]
+    usage: /cf [amount|cancel|list]
+  duel:
+    description: Challenge a player to a duel
+    usage: /duel <player> [bet]
+  duelaccept:
+    description: Accept a pending duel challenge
+    usage: /duelaccept [player]
+  rtp:
+    description: Randomly teleport to a safe location
+    aliases: [wild, randomtp]
+    usage: /rtp [world|nether|end]
+  sethome:
+    description: Set a named or numbered home (up to 5)
+    usage: /sethome [name]
+  home:
+    description: Teleport instantly to one of your homes
+    usage: /home [name]
+  delhome:
+    description: Delete one of your saved homes
+    usage: /delhome <name>
+  homes:
+    description: List your saved homes
+    usage: /homes
+  daily:
+    description: Claim your 7-day escalating daily cash and Shards reward
+    usage: /daily
+  goal:
+    description: Check the weekly 50,000-block shared mining goal
+    usage: /goal
+  profile:
+    description: View your or another player's LavaSMP profile GUI
+    usage: /profile [player]
+  trash:
+    description: Open a safe discard GUI
+    aliases: [disposal, bin]
+    usage: /trash
+  ref:
+    description: Refer a player (30m playtime gives $25K + 50 Shards to both)
+    usage: /ref <player>
+  updates:
+    description: View the LavaSMP changelog GUI
+    aliases: [changelog]
+    usage: /updates
+  settings:
+    description: Toggle personal LavaSMP preferences
+    aliases: [prefs, toggles]
+    usage: /settings
+  report:
+    description: Report a player silently with exact coordinates
+    usage: /report <player> <reason>
+  clear:
+    description: Clear inventory, armor, and offhand (protects Owner)
+    aliases: [ci, clearinv]
+    permission: lavasmp.staff
+    usage: /clear [player]
+  freeze:
+    description: Freeze a player in place
+    permission: lavasmp.trialmod
+    usage: /freeze <player>
+  unfreeze:
+    description: Unfreeze a player
+    permission: lavasmp.trialmod
+    usage: /unfreeze <player>
+  mute:
+    description: Mute a player from chat
+    permission: lavasmp.trialmod
+    usage: /mute <player> [minutes] [reason]
+  unmute:
+    description: Unmute a player
+    permission: lavasmp.trialmod
+    usage: /unmute <player>
+  warn:
+    description: Issue a warning to a player
+    permission: lavasmp.trialmod
+    usage: /warn <player> <reason>
+  warnings:
+    description: View a player's warnings
+    permission: lavasmp.trialmod
+    usage: /warnings <player>
+  kick:
+    description: Kick a player from the server
+    permission: lavasmp.trialmod
+    usage: /kick <player> [reason]
+  ban:
+    description: Ban a player from the server
+    permission: lavasmp.mod
+    usage: /ban <player> [reason]
+  unban:
+    description: Unban a player from the server
+    permission: lavasmp.mod
+    usage: /unban <player>
+  vanish:
+    description: Toggle staff vanish mode
+    aliases: [v]
+    permission: lavasmp.staff
+    usage: /vanish
+  invsee:
+    description: View a player's inventory
+    permission: lavasmp.staff
+    usage: /invsee <player>
+  clearchat:
+    description: Clear chat for all non-staff players
+    aliases: [cc]
+    permission: lavasmp.staff
+    usage: /clearchat
+  broadcast:
+    description: Broadcast an announcement to the server
+    aliases: [bc, announce]
+    permission: lavasmp.staff
+    usage: /broadcast <message>
+  reports:
+    description: Open the staff report ticket queue GUI
+    permission: lavasmp.trialmod
+    usage: /reports
+  rankset:
+    description: Assign a LavaSMP display rank to a player
+    permission: lavasmp.admin
+    usage: /rankset <player> <OWNER|CO_OWNER|HR|ADMIN|STAFF|MOD|TRIAL_MOD|LAVATESTER|MEMBER>
